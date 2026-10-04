@@ -34,10 +34,10 @@ vector<bool> vis(LIM+1, false);
 vector<vector<int>> primos(LIM);
 
 void sieve2() {
-    for(int i=2;i<=LIM;i++) {
+    for(int i=2;i<LIM;i++) {
         if(vis[i]) { continue; }
         vis[i] = true;
-        for(int j=i;j<=LIM;j+=i) {
+        for(int j=i;j<LIM;j+=i) {
             vis[j] = true;
             primos[j].push_back(i);
         }
