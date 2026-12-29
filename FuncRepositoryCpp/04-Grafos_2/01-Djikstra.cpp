@@ -3,10 +3,8 @@ using namespace std;
 using ll = long long;
 #define pli pair<ll,int>
 
-const int MAXN = 1e5 + 10;
-
-vector<ll> djikstra(vector<vector<pli>> &adj, int ini=1) {
-    vector<ll> dist(MAXN, LLONG_MAX);
+vector<ll> djikstra(vector<vector<pli>> &adj, int &sz, int ini=1) {
+    vector<ll> dist(sz+1, LLONG_MAX);
     priority_queue<pli, vector<pli>, greater<pli>> pq;
 
     // custo e inicial
@@ -14,14 +12,14 @@ vector<ll> djikstra(vector<vector<pli>> &adj, int ini=1) {
     dist[ini] = 0;
 
     while(!pq.empty()) {
-        auto [total, atual] = pq.top(); pq.pop();
+        auto [d,u] = pq.top(); pq.pop();
 
-        if(total <= dist[atual]) {
-            for(auto [peso, proximo] : adj[atual]) {
-                if(dist[proximo] > dist[atual] + peso) {
-                    dist[proximo] = dist[atual] + peso;
-                    pq.push({dist[proximo], proximo});
-                }
+        if(d > dist[u]) { continue; }
+
+        for(auto [peso,v] : adj[u]) {
+            if(dist[v] > dist[u] + peso) {
+                dist[v] = dist[u] + peso;
+                pq.push({dist[v], v});
             }
         }
     }
@@ -43,12 +41,12 @@ int main() {
     while(!pq.empty()) {
         auto [d,u] = pq.top(); pq.pop();
 
-        if(d <= dist[u]) {
-            for(auto [v,w] : adj[u]) {
-                if(dist[v] > dist[u] + w) {
-                    dist[v] = dist[u] + w;
-                    pq.push({dist[v], v});
-                }
+        if(d > dist[u]) { continue; }
+
+        for(auto [v,w] : adj[u]) {
+            if(dist[v] > dist[u] + w) {
+                dist[v] = dist[u] + w;
+                pq.push({dist[v], v});
             }
         }
     }
